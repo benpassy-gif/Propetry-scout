@@ -1,10 +1,44 @@
 {
+  "_note": "area_benchmarks.price_sqm = average asking price per m2 (Indomio, October 2026) for areas in the active profile; update every few months. min_discount_pct = how far below that average a listing must be.",
   "profiles": [
+    {
+      "id": "athens-good-130k",
+      "name": "אתונה – שכונות טובות עד €130K",
+      "description": "Apartments in good Athens areas, max EUR 130,000, floor 1+ (elevator required above the 1st floor), price per m2 well below the area average. Auctions included with the exact eauction.gr link.",
+      "active": true,
+      "property_type": "apartment",
+      "filters": {
+        "areas": [
+          "nea-smyrni",
+          "palaio-faliro",
+          "ymittos",
+          "dafni",
+          "agios-dimitrios",
+          "ilioupoli",
+          "vyronas",
+          "argyroupoli",
+          "alimos"
+        ],
+        "min_price": 30000,
+        "max_price": 130000,
+        "min_sqm": 30,
+        "max_sqm": 150,
+        "min_floor": 1,
+        "elevator_required_above_floor": 1,
+        "min_discount_pct": 30,
+        "include_auctions": true,
+        "auction_min_discount_pct": 0
+      },
+      "renovation_cost_per_sqm": 600,
+      "target_mode": "buy",
+      "created_at": "2026-12-02T00:00:00",
+      "last_run": null
+    },
     {
       "id": "flip-athens-cheap",
       "name": "Flip Athens - Cheap",
       "description": "Cheap apartments for flipping in central Athens",
-      "active": true,
+      "active": false,
       "filters": {
         "areas": [
           "nea-smyrni",
@@ -29,7 +63,7 @@
       "id": "rental-south",
       "name": "Rental - South Suburbs",
       "description": "Long-term rental in southern Athens suburbs",
-      "active": true,
+      "active": false,
       "filters": {
         "areas": [
           "palaio-faliro",
@@ -53,7 +87,7 @@
       "id": "deep-discount",
       "name": "Deep Discount Hunter",
       "description": "Find properties significantly below market price",
-      "active": true,
+      "active": false,
       "filters": {
         "areas": [
           "nea-smyrni",
@@ -80,7 +114,7 @@
       "id": "whole-building",
       "name": "Whole Building Hunter",
       "description": "Entire buildings for renovation and sale/Airbnb",
-      "active": true,
+      "active": false,
       "filters": {
         "areas": [
           "nea-smyrni",
@@ -111,7 +145,7 @@
       "id": "cheap",
       "name": "Cheap",
       "description": "",
-      "active": true,
+      "active": false,
       "filters": {
         "min_sqm": 45,
         "max_sqm": 1000,
@@ -126,41 +160,60 @@
       "target_mode": "flip",
       "created_at": "2026-08-02T16:02:02.565Z",
       "last_run": null
+    },
+    {
+      "id": "test-all",
+      "name": "TEST - verify pipeline",
+      "active": false,
+      "property_type": "apartment",
+      "renovation_cost_per_sqm": 800,
+      "filters": {
+        "areas": [
+          "nea-smyrni",
+          "kallithea"
+        ],
+        "min_price": 50000,
+        "max_price": 200000,
+        "min_sqm": 40,
+        "max_sqm": 120,
+        "max_price_per_sqm": 4000,
+        "min_deal_score": 2
+      }
     }
   ],
   "area_benchmarks": {
     "nea-smyrni": {
-      "price_sqm": 2800,
-      "rent_sqm": 12,
+      "price_sqm": 3530,
+      "rent_sqm": 11.09,
       "airbnb_night": 80,
       "tourist_zone": false
     },
     "kallithea": {
-      "price_sqm": 2200,
+      "price_sqm": 3010,
       "rent_sqm": 10,
       "airbnb_night": 65,
       "tourist_zone": false
     },
     "palaio-faliro": {
-      "price_sqm": 3200,
-      "rent_sqm": 13,
+      "price_sqm": 4094,
+      "rent_sqm": 12.54,
       "airbnb_night": 90,
       "tourist_zone": false
     },
     "glyfada": {
-      "price_sqm": 3500,
+      "price_sqm": 5411,
       "rent_sqm": 14,
       "airbnb_night": 110,
       "tourist_zone": false
     },
     "ilioupoli": {
-      "price_sqm": 1800,
+      "price_sqm": 3549,
       "rent_sqm": 8.5,
       "airbnb_night": 55,
       "tourist_zone": false
     },
     "byronas": {
-      "price_sqm": 1900,
+      "price_sqm": 2833,
       "rent_sqm": 9,
       "airbnb_night": 58,
       "tourist_zone": false
@@ -208,20 +261,20 @@
       "tourist_zone": false
     },
     "alimos": {
-      "price_sqm": 3000,
+      "price_sqm": 4812,
       "rent_sqm": 13,
       "airbnb_night": 95,
       "tourist_zone": false
     },
     "dafni": {
-      "price_sqm": 1800,
-      "rent_sqm": 8.5,
+      "price_sqm": 3149,
+      "rent_sqm": 10.23,
       "airbnb_night": 55,
       "tourist_zone": false
     },
     "agios-dimitrios": {
-      "price_sqm": 2000,
-      "rent_sqm": 9.5,
+      "price_sqm": 3425,
+      "rent_sqm": 10.67,
       "airbnb_night": 60,
       "tourist_zone": false
     },
@@ -230,22 +283,21 @@
       "rent_sqm": 10,
       "airbnb_night": 65,
       "tourist_zone": false
+    },
+    "argyroupoli": {
+      "tourist_zone": false,
+      "price_sqm": 4166
+    },
+    "vyronas": {
+      "tourist_zone": false,
+      "price_sqm": 2833,
+      "rent_sqm": 9,
+      "airbnb_night": 58
+    },
+    "ymittos": {
+      "tourist_zone": false,
+      "price_sqm": 3171,
+      "rent_sqm": 11.34
     }
-  }
-},
-{
-  "id": "test-all",
-  "name": "TEST - verify pipeline",
-  "active": false,
-  "property_type": "apartment",
-  "renovation_cost_per_sqm": 800,
-  "filters": {
-    "areas": ["nea-smyrni", "kallithea"],
-    "min_price": 50000,
-    "max_price": 200000,
-    "min_sqm": 40,
-    "max_sqm": 120,
-    "max_price_per_sqm": 4000,
-    "min_deal_score": 2
   }
 }
