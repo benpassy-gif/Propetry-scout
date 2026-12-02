@@ -24,13 +24,13 @@ concurrency:
 jobs:
   scout:
     runs-on: [self-hosted, macOS, X64]
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-       - name: Setup Python venv & deps
+      - name: Setup Python venv & deps
         run: |
           # Pin to Python 3.12 - Playwright 1.40 doesn't support 3.14 yet
           # (greenlet dependency has no 3.14 wheels)
